@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IES Pilar — Instituto de Educación Secundaria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --azul: #003B7A;
+      --azul-claro: #0055B3;
+      --dorado: #C8960C;
+      --dorado-suave: #F5D97E;
+      --blanco: #F9F7F3;
+      --gris: #E8E4DC;
+      --texto: #1A1A1A;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--blanco);
+      color: var(--texto);
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(0,59,122,0.97);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      height: 70px;
+      border-bottom: 2px solid var(--dorado);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--blanco);
+      letter-spacing: 0.02em;
+    }
+    .logo span { color: var(--dorado); }
+
+    nav a {
+      color: rgba(249,247,243,0.8);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-left: 2.5rem;
+      transition: color .2s;
+    }
+    nav a:hover { color: var(--dorado); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--azul) 0%, #001D3D 60%, #002D5C 100%);
+      display: flex;
+      align-items: center;
+      padding: 70px 3rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(200,150,12,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,85,179,0.3) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      max-width: 680px;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(200,150,12,0.15);
+      border: 1px solid rgba(200,150,12,0.4);
+      color: var(--dorado-suave);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 900;
+      color: var(--blanco);
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--dorado);
+    }
+
+    .hero p {
+      color: rgba(249,247,243,0.7);
+      font-size: 1.1rem;
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--dorado);
+      color: var(--azul);
+      padding: 13px 28px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(200,150,12,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(200,150,12,0.5); }
+
+    .btn-secondary {
+      border: 1px solid rgba(249,247,243,0.35);
+      color: var(--blanco);
+      padding: 13px 28px;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-secondary:hover { border-color: var(--dorado); background: rgba(200,150,12,0.08); }
+
+    .hero-img {
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 48%;
+      background: url('https://images.unsplash.com/photo-1562774053-701939374585?w=900&q=80') center/cover no-repeat;
+      opacity: 0.18;
+      clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+
+    /* ── STATS ── */
+    .stats {
+      background: var(--dorado);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .stat {
+      flex: 1;
+      max-width: 250px;
+      text-align: center;
+      padding: 2.2rem 1rem;
+      border-right: 1px solid rgba(0,59,122,0.2);
+      animation: fadeUp 0.7s ease both;
+    }
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--azul);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: rgba(0,59,122,0.75);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+
+    /* ── SECCIÓN GENÉRICA ── */
+    section { padding: 6rem 3rem; }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--azul);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-body {
+      color: #555;
+      font-size: 1rem;
+      line-height: 1.75;
+      max-width: 560px;
+    }
+
+    /* ── CICLOS ── */
+    .ciclos { background: var(--gris); }
+
+    .ciclos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .ciclo-card {
+      background: white;
+      border-radius: 8px;
+      padding: 2rem;
+      border-top: 4px solid var(--azul);
+      transition: transform .25s, box-shadow .25s;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    }
+    .ciclo-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.12); }
+
+    .ciclo-icon {
+      width: 48px; height: 48px;
+      background: var(--azul);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem;
+      font-size: 1.4rem;
+    }
+
+    .ciclo-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--azul);
+      margin-bottom: 0.6rem;
+    }
+
+    .ciclo-card p {
+      font-size: 0.88rem;
+      color: #777;
+      line-height: 1.65;
+    }
+
+    .ciclo-card .badge {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.7rem;
+      background: rgba(0,59,122,0.08);
+      color: var(--azul);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ── NOTICIAS ── */
+    .noticias { background: white; }
+
+    .noticias-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .noticia {
+      border-bottom: 2px solid var(--gris);
+      padding-bottom: 1.5rem;
+      transition: border-color .2s;
+    }
+    .noticia:hover { border-color: var(--dorado); }
+
+    .noticia-fecha {
+      font-size: 0.75rem;
+      color: var(--dorado);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .noticia h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--azul);
+      line-height: 1.35;
+      margin-bottom: 0.6rem;
+    }
+
+    .noticia p { font-size: 0.87rem; color: #777; line-height: 1.65; }
+
+    /* ── CONTACTO ── */
+    .contacto {
+      background: var(--azul);
+      color: var(--blanco);
+    }
+
+    .contacto .section-title { color: var(--blanco); }
+    .contacto .section-body { color: rgba(249,247,243,0.65); }
+
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 700px) {
+      .contacto-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .info-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-icon {
+      width: 40px; height: 40px;
+      background: rgba(200,150,12,0.15);
+      border: 1px solid rgba(200,150,12,0.3);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .info-item strong { display: block; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dorado-suave); margin-bottom: 2px; }
+    .info-item span { font-size: 0.95rem; color: rgba(249,247,243,0.8); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #001224;
+      color: rgba(249,247,243,0.45);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      border-top: 1px solid rgba(200,150,12,0.2);
+    }
+
+    footer span { color: var(--dorado); }
+
+    /* ── ANIMACIONES ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.3s; }
+    .delay-3 { animation-delay: 0.45s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      header { padding: 0 1.5rem; }
+      nav { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .hero { padding: 80px 1.5rem 0; }
+      .stats { flex-wrap: wrap; }
+      .stat { min-width: 140px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">IES <span>Pilar</span></div>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#ciclos">Ciclos</a>
+      <a href="#noticias">Noticias</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-img"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Curso 2025 – 2026</div>
+      <h1>Instituto de<br/>Educación<br/><em>Secundaria Pilar</em></h1>
+      <p>Formando a los profesionales del mañana con excelencia académica, valores sólidos y las competencias tecnológicas que el mundo exige.</p>
+      <div class="hero-btns">
+        <a href="#ciclos" class="btn-primary">Nuestros Ciclos</a>
+        <a href="#contacto" class="btn-secondary">Contactar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat fade-up">
+      <div class="stat-num">850+</div>
+      <div class="stat-label">Alumnos</div>
+    </div>
+    <div class="stat fade-up delay-1">
+      <div class="stat-num">62</div>
+      <div class="stat-label">Docentes</div>
+    </div>
+    <div class="stat fade-up delay-2">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Ciclos Formativos</div>
+    </div>
+    <div class="stat fade-up delay-3">
+      <div class="stat-num">35</div>
+      <div class="stat-label">Años de Historia</div>
+    </div>
+  </div>
+
+  <!-- CICLOS -->
+  <section class="ciclos" id="ciclos">
+    <div class="section-label">Formación Profesional</div>
+    <h2 class="section-title">Nuestros Ciclos<br/>Formativos</h2>
+    <p class="section-body">Ofrecemos formación de grado medio y superior en las familias profesionales más demandadas por el sector productivo.</p>
+
+    <div class="ciclos-grid">
+      <div class="ciclo-card">
+        <div class="ciclo-icon">💻</div>
+        <h3>Administración de Sistemas Informáticos en Red</h3>
+        <p>Gestión, administración y mantenimiento de sistemas operativos, redes y servicios corporativos. Seguridad y virtualización.</p>
+        <span class="badge">Grado Superior · ASIR</span>
+      </div>
+      <div class="ciclo-card">
+        <div class="ciclo-icon">🌐</div>
+        <h3>Desarrollo de Aplicaciones Web</h3>
+        <p>Diseño, desarrollo y despliegue de aplicaciones web con las tecnologías más actuales del mercado.</p>
+        <span class="badge">Grado Superior · DAW</span>
+      </div>
+      <div class="ciclo-card">
+        <div class="ciclo-icon">📱</div>
+        <h3>Desarrollo de Aplicaciones Multiplataforma</h3>
+        <p>Programación de aplicaciones para distintos entornos: escritorio, móvil y web. Android, Java y .NET.</p>
+        <span class="badge">Grado Superior · DAM</span>
+      </div>
+      <div class="ciclo-card">
+        <div class="ciclo-icon">🔒</div>
+        <h3>Ciberseguridad en Entornos de las TIC</h3>
+        <p>Especialización en seguridad informática, análisis de amenazas, hacking ético y protección de datos.</p>
+        <span class="badge">Grado Superior · CS</span>
+      </div>
+      <div class="ciclo-card">
+        <div class="ciclo-icon">📊</div>
+        <h3>Administración y Finanzas</h3>
+        <p>Contabilidad, gestión documental, recursos humanos y administración empresarial a nivel superior.</p>
+        <span class="badge">Grado Superior · ADF</span>
+      </div>
+      <div class="ciclo-card">
+        <div class="ciclo-icon">🎨</div>
+        <h3>Diseño Web y Aplicaciones Digitales</h3>
+        <p>UX/UI, maquetación, diseño de interfaces y creación de contenido digital para entornos profesionales.</p>
+        <span class="badge">Grado Medio · DWD</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTICIAS -->
+  <section class="noticias" id="noticias">
+    <div class="section-label">Actualidad del Centro</div>
+    <h2 class="section-title">Últimas Noticias</h2>
+
+    <div class="noticias-grid">
+      <div class="noticia">
+        <div class="noticia-fecha">12 Mayo 2025</div>
+        <h3>El alumnado de ASIR despliega su infraestructura virtual en IsardVDI</h3>
+        <p>Los estudiantes del ciclo superior han completado con éxito el Reto 5-6, demostrando sus habilidades en virtualización, seguridad y administración de servidores Linux.</p>
+      </div>
+      <div class="noticia">
+        <div class="noticia-fecha">28 Abril 2025</div>
+        <h3>Jornada de puertas abiertas — Inscripción abierta</h3>
+        <p>El próximo 15 de junio el IES Pilar abre sus puertas a familias y futuros alumnos. Conoce nuestras instalaciones, laboratorios y el equipo docente.</p>
+      </div>
+      <div class="noticia">
+        <div class="noticia-fecha">10 Abril 2025</div>
+        <h3>Primer premio en el concurso regional de ciberseguridad CiberOlimpiada</h3>
+        <p>El equipo del IES Pilar ha logrado el primer puesto autonómico en la categoría de hacking ético de la CiberOlimpiada 2025.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contacto" id="contacto">
+    <div class="section-label">Información del Centro</div>
+    <h2 class="section-title">¿Hablamos?</h2>
+    <p class="section-body">Estamos aquí para resolver cualquier duda sobre la admisión, los ciclos formativos o la vida en el centro.</p>
+
+    <div class="contacto-grid">
+      <div>
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <strong>Dirección</strong>
+            <span>Calle del Instituto, 1 · Madrid, España</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div>
+            <strong>Teléfono</strong>
+            <span>91 000 00 00</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">✉️</div>
+          <div>
+            <strong>Correo electrónico</strong>
+            <span>secretaria@iespilar.es</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon">🕘</div>
+          <div>
+            <strong>Horario de secretaría</strong>
+            <span>Lunes a viernes, 9:00 – 14:00 h</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; justify-content:flex-end;">
+        <a href="#ciclos" class="btn-primary" style="text-align:center; max-width:220px;">Ver todos los ciclos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025-2026 <span>IES Pilar</span> — Instituto de Educación Secundaria &nbsp;·&nbsp; Todos los derechos reservados
+  </footer>
+
+</body>
+</html>
